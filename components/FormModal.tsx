@@ -64,7 +64,7 @@ export const FormModal: React.FC<FormModalProps> = ({ isOpen, onClose, type, onS
               {type === 'PARTNER' ? 'Контактна Інформація' : 'Особисті Дані'}
             </h3>
 
-            {/* Partner: Company Name Field (Moved here) */}
+            {/* Partner: Company Name Field */}
             {type === 'PARTNER' && (
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Назва Компанії / Організації</label>
@@ -141,7 +141,7 @@ export const FormModal: React.FC<FormModalProps> = ({ isOpen, onClose, type, onS
             </div>
           </div>
 
-          {/* Professional / Status Section (Hidden for Partners as fields are moved up) */}
+          {/* Professional / Status Section */}
           {(type === 'EXPERT' || type === 'VETERAN') && (
             <div className="space-y-4 pt-4">
                <h3 className="text-lg font-semibold text-gray-800 border-b pb-2 mb-4 flex items-center gap-2">
