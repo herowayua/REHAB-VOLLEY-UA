@@ -1,5 +1,6 @@
 import React from 'react';
 import { BudgetChart } from './BudgetChart';
+import { EventCalendar } from './EventCalendar';
 import { BudgetItem, InKindItem } from '../types';
 
 const budgetItems: BudgetItem[] = [
@@ -23,8 +24,12 @@ export const TabNeeds: React.FC = () => {
         <p className="text-lg mb-6">
           Цей розділ демонструє детальний план та ресурси, необхідні для запуску та підтримки двох стабільних команд у Києві та Дніпрі протягом 2026 року. Наша мета – залучити понад 50 ветеранів до регулярних тренувань, забезпечивши їх усім необхідним для фізичного та психологічного відновлення.
         </p>
-        <h3 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-4 text-center">Візуалізація Бюджету на 2026 рік (Ціль: 1 000 000 грн)</h3>
       </div>
+
+      {/* Calendar Section */}
+      <EventCalendar />
+
+      <h3 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-4 text-center">Візуалізація Бюджету на 2026 рік (Ціль: 1 000 000 грн)</h3>
 
       <div className="max-w-xl mx-auto">
         <BudgetChart />

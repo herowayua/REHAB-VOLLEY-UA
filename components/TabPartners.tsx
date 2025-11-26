@@ -1,6 +1,10 @@
 import React, { useState } from 'react';
 import { ActionButtons } from './ActionButtons';
-import { Pencil, Save, X, RotateCcw } from 'lucide-react';
+import { Pencil, Save, X, RotateCcw, Send, HandHeart } from 'lucide-react';
+
+interface TabPartnersProps {
+  onOpenInquiry?: () => void;
+}
 
 const RAW_PARTNER_TEXT = `ЛИСТ-ПРОПОЗИЦІЯ: СПІВПРАЦЯ З ПРОЄКТОМ «REHAB VOLLEY UA» (2026)
 
@@ -15,7 +19,7 @@ const RAW_PARTNER_TEXT = `ЛИСТ-ПРОПОЗИЦІЯ: СПІВПРАЦЯ З �
 
 2. Прямий Вплив на Націю: Ви стаєте творцем НОВИХ ЛІДЕРІВ та долучаєтеся до відновлення героїв, що є запорукою стійкості Української Нації.`;
 
-export const TabPartners: React.FC = () => {
+export const TabPartners: React.FC<TabPartnersProps> = ({ onOpenInquiry }) => {
   const [content, setContent] = useState(RAW_PARTNER_TEXT);
   const [isEditing, setIsEditing] = useState(false);
   const [editValue, setEditValue] = useState('');
@@ -48,9 +52,17 @@ export const TabPartners: React.FC = () => {
             <div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-indigo-700 border-b pb-2 border-indigo-100 inline-block">Пропозиція про Співпрацю (2026)</h2>
                 <p className="text-lg text-gray-700 mt-2">
-                    Цей лист-пропозиція сформований для стратегічних партнерів та спонсорів на 2026 рік. Ви можете редагувати, копіювати або завантажити його.
+                    Цей лист-пропозиція сформований для стратегічних партнерів та спонсорів на 2026 рік.
                 </p>
             </div>
+            {onOpenInquiry && (
+              <button 
+                onClick={onOpenInquiry}
+                className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 px-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 flex items-center gap-2 whitespace-nowrap"
+              >
+                <Send size={18} /> Надіслати Запит Партнера
+              </button>
+            )}
         </div>
         
         <div className="bg-white rounded-xl shadow-sm border border-indigo-100 overflow-hidden relative transition-all duration-300">
@@ -149,6 +161,24 @@ export const TabPartners: React.FC = () => {
                 )}
             </div>
         </div>
+
+        {onOpenInquiry && (
+          <div className="mt-8 bg-indigo-50 border border-indigo-100 rounded-xl p-8 text-center shadow-sm">
+             <div className="inline-flex items-center justify-center p-3 bg-indigo-100 text-indigo-600 rounded-full mb-4">
+                <HandHeart size={32} />
+             </div>
+             <h3 className="text-xl font-bold text-indigo-900 mb-2">Зацікавила співпраця?</h3>
+             <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
+               Ми відкриті до обговорення будь-яких форматів партнерства. Заповніть коротку форму, і ми зв'яжемося з вами найближчим часом.
+             </p>
+             <button 
+                onClick={onOpenInquiry}
+                className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 inline-flex items-center gap-2 transform hover:-translate-y-0.5"
+              >
+                <Send size={20} /> Стати Партнером
+              </button>
+          </div>
+        )}
 
         <ActionButtons 
             contentId="partners" 
